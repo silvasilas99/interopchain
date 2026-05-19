@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entruster - Controle Transacional em Sistemas de Saúde com Blockchain</title>
+
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/white.min.css">
+
+    <!-- Mermaid.js para diagramas -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <style>
+        /* Tema Acadêmico Custom */
+        :root {
+            --blue-royal: #003d82;
+            --green-primary: #2d7a5e;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #2c3e50;
+            --accent-blue: #0066cc;
+        }
+
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Reveal.js customização */
+        .reveal {
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            font-size: 32px;
+            color: var(--dark-gray);
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4,
+        .reveal h5 {
+            color: var(--blue-royal);
+            font-weight: 600;
+            text-transform: none;
+        }
+
+        .reveal h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+            text-shadow: 2px 2px 4px rgba(0, 61, 130, 0.1);
+        }
+
+        .reveal h2 {
+            font-size: 2em;
+            margin-bottom: 0.5em;
+            border-bottom: 3px solid var(--green-primary);
+            padding-bottom: 0.3em;
+            display: inline-block;
+        }
+
+        .reveal h3 {
+            font-size: 1.6em;
+            color: var(--green-primary);
+        }
+
+        .reveal p {
+            margin: 0.5em 0;
+            line-height: 1.6;
+        }
+
+        .reveal li {
+            margin: 0.3em 0;
+            line-height: 1.6;
+        }
+
+        .reveal a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-blue);
+        }
+
+        .reveal a:hover {
+            color: var(--blue-royal);
+            border-bottom: 1px solid var(--blue-royal);
+        }
+
+        /* Slides */
+        .reveal .slides {
+            width: 100%;
+            height: 100%;
+        }
+
+        .reveal .slides>section {
+            padding: 60px 80px;
+            min-height: 100vh;
+        }
+
+        .reveal .slides>section>section {
+            padding: 40px 60px;
+        }
+
+        /* Título da Apresentação */
+        .title-slide {
+            background: linear-gradient(135deg, var(--blue-royal) 0%, var(--green-primary) 100%);
+            color: var(--white);
+        }
+
+        .title-slide h1 {
+            color: var(--white);
+            font-size: 3em;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .title-slide .subtitle {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.4em;
+            margin-top: 0.5em;
+            font-weight: 300;
+        }
+
+        .title-slide .author-info {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9em;
+            margin-top: 2em;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 1em;
+        }
+
+        /* Blocos de Conteúdo */
+        .content-block {
+            background: var(--light-gray);
+            border-left: 5px solid var(--green-primary);
+            padding: 1.5em 2em;
+            margin: 1em 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(90deg, rgba(45, 122, 94, 0.1) 0%, rgba(0, 102, 204, 0.1) 100%);
+            border: 2px solid var(--green-primary);
+            padding: 1.5em 2em;
+            margin: 1em 0;
+            border-radius: 6px;
+        }
+
+        .objective-item {
+            background: var(--white);
+            border: 2px solid var(--blue-royal);
+            padding: 1.2em;
+            margin: 0.8em 0;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .objective-item strong {
+            color: var(--green-primary);
+            display: block;
+            margin-bottom: 0.3em;
+            font-size: 0.9em;
+        }
+
+        /* Diagramas Mermaid */
+        .mermaid-container {
+            background: var(--white);
+            border: 2px solid var(--blue-royal);
+            padding: 2em;
+            border-radius: 8px;
+            margin: 1.5em 0;
+            position: relative;
+            overflow: auto;
+            max-height: 500px;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .diagram-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+            background: var(--white);
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--blue-royal);
+        }
+
+        .diagram-btn {
+            background: var(--blue-royal);
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.3s ease;
+        }
+
+        .diagram-btn:hover {
+            background: var(--green-primary);
+            transform: scale(1.05);
+        }
+
+        /* Listas */
+        .reveal ul {
+            text-align: left;
+            margin: 1em 0;
+        }
+
+        .reveal ul li {
+            margin-bottom: 0.8em;
+        }
+
+        .reveal ul li:before {
+            content: "▸ ";
+            color: var(--green-primary);
+            font-weight: bold;
+            margin-right: 0.5em;
+        }
+
+        /* Tabelas */
+        .reveal table {
+            font-size: 0.9em;
+            border-collapse: collapse;
+            margin: 1.5em auto;
+        }
+
+        .reveal table th {
+            background: var(--blue-royal);
+            color: var(--white);
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .reveal table td {
+            border: 1px solid var(--blue-royal);
+            padding: 10px 15px;
+        }
+
+        .reveal table tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .reveal table tr:hover {
+            background: rgba(45, 122, 94, 0.15);
+        }
+
+        /* Código */
+        .reveal code {
+            background: var(--dark-gray);
+            color: #4ade80;
+            padding: 0.2em 0.5em;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+
+        .reveal pre {
+            background: var(--dark-gray);
+            color: #e0e0e0;
+            padding: 1.5em;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: left;
+            font-size: 0.75em;
+            line-height: 1.4;
+            margin: 1.5em 0;
+        }
+
+        .reveal pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* Citações */
+        .reveal blockquote {
+            background: rgba(45, 122, 94, 0.1);
+            border-left: 5px solid var(--green-primary);
+            padding: 1em 2em;
+            margin: 1.5em 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--dark-gray);
+        }
+
+        /* Footer */
+        .reveal .footer {
+            position: fixed;
+            bottom: 20px;
+            right: 40px;
+            font-size: 0.7em;
+            color: var(--dark-gray);
+        }
+
+        /* Controles de navegação */
+        .reveal .controls {
+            color: var(--blue-royal);
+        }
+
+        .reveal .controls button {
+            color: var(--blue-royal);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .reveal .controls button:hover {
+            opacity: 1;
+            color: var(--green-primary);
+        }
+
+        /* Números de slide */
+        .reveal .slide-number {
+            font-size: 0.7em;
+            color: var(--dark-gray);
+        }
+
+        /* Badges e Labels */
+        .badge {
+            display: inline-block;
+            background: var(--green-primary);
+            color: var(--white);
+            padding: 0.3em 0.8em;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin: 0 0.3em;
+            font-weight: 600;
+        }
+
+        .badge-blue {
+            background: var(--blue-royal);
+        }
+
+        .badge-accent {
+            background: var(--accent-blue);
+        }
+
+        /* Duas colunas */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2em;
+            align-items: start;
+        }
+
+        .two-column>* {
+            text-align: left;
+        }
+
+        /* Espaçadores */
+        .spacer {
+            margin: 2em 0;
+        }
+
+        /* Animações */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal .slides section .fragment {
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        .reveal .slides section .fragment.fade-in {
+            animation: none;
+            opacity: 0;
+        }
+
+        .reveal .slides section .fragment.fade-in.visible {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Barra de Rolagem */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--green-primary);
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--blue-royal);
+        }
+
+        /* Firefox */
+        * {
+            scrollbar-color: var(--green-primary) var(--light-gray);
+            scrollbar-width: thin;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-y: scroll;
+        }
+
+        .reveal .slides>section {
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 90vh;
+            scroll-padding-top: 20px;
+        }
+
+        .reveal .slides>section::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .reveal .slides>section::-webkit-scrollbar-track {
+            background: rgba(248, 249, 250, 0.5);
+        }
+
+        .reveal .slides>section::-webkit-scrollbar-thumb {
+            background: var(--green-primary);
+            border-radius: 4px;
+            opacity: 0.7;
+        }
+
+        .reveal .slides>section::-webkit-scrollbar-thumb:hover {
+            background: var(--blue-royal);
+            opacity: 1;
+        }
+
+        /* Responsivo */
+        @media (max-width: 1024px) {
+            .reveal .slides>section {
+                padding: 40px 60px;
+            }
+
+            .reveal h1 {
+                font-size: 2em;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 1em;
+            }
+
+            .mermaid-container {
+                max-height: 400px;
+            }
+        }
+
+        /* Zoom para Mermaid */
+        svg.mermaid {
+            transition: transform 0.3s ease;
+        }
+
+        svg.mermaid.zoomed {
+            transform: scale(1.5);
+        }
+
+        /* Grid de casos de uso */
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5em;
+            margin: 1.5em 0;
+        }
+
+        .use-case-card {
+            background: var(--white);
+            border: 2px solid var(--blue-royal);
+            border-radius: 8px;
+            padding: 1.5em;
+            text-align: left;
+        }
+
+        .use-case-card h4 {
+            color: var(--green-primary);
+            margin-bottom: 1em;
+            border-bottom: 2px solid var(--blue-royal);
+            padding-bottom: 0.5em;
+        }
+
+        .use-case-card ul {
+            margin: 0;
+            padding-left: 1.5em;
+        }
+
+        .use-case-card li {
+            font-size: 0.9em;
+            margin: 0.5em 0;
+        }
+
+        /* Avaliação de software */
+        .evaluation-criteria {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5em;
+            margin: 1.5em 0;
+        }
+
+        .evaluation-item {
+            background: var(--white);
+            border-left: 5px solid var(--green-primary);
+            padding: 1.5em 2em;
+            border-radius: 4px;
+            border: 1px solid var(--blue-royal);
+        }
+
+        .evaluation-item h4 {
+            color: var(--blue-royal);
+            margin-bottom: 0.8em;
+            font-size: 1.1em;
+        }
+
+        .evaluation-item p {
+            font-size: 0.95em;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Conclusão */
+        .conclusion-section {
+            background: linear-gradient(135deg, rgba(0, 61, 130, 0.05) 0%, rgba(45, 122, 94, 0.05) 100%);
+            border: 2px solid var(--blue-royal);
+            padding: 2em;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .conclusion-section h3 {
+            color: var(--blue-royal);
+            margin-bottom: 1em;
+        }
+
+        .conclusion-section li {
+            font-size: 0.95em;
+            margin-bottom: 1em;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- SLIDE 1: Capa -->
+            <section class="title-slide">
+                <h1>Entruster</h1>
+                <p class="subtitle">Controle Transacional em Operações de Leitura e Escrita de Dados de Saúde com
+                    Blockchain</p>
+                <p class="subtitle" style="font-size: 1.1em; margin-top: 2em;">Plataforma INTEROPCHAIN</p>
+                <div class="author-info">
+                    <p><strong>Tema:</strong> Interoperabilidade de Dados de Saúde em Sistemas Distribuídos</p>
+                    <p><strong>Foco:</strong> Privacidade, Proteção e Governança com Smart Contracts</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: Introdução -->
+            <section>
+                <h2>Introdução</h2>
+                <div class="content-block">
+                    <p><strong>Paradoxo Técnico-Científico:</strong> Embora a produção de dados clínicos tenha atingido
+                        volumes sem precedentes, sua utilidade prática permanece limitada por barreiras estruturais e
+                        fragmentação institucional.</p>
+                </div>
+                <div class="fragment highlight-box">
+                    <h3>Desafio Central</h3>
+                    <p>Os Registros Eletrônicos de Saúde (RES) operam sob um modelo de centralização onde os dados
+                        residem em "silos" isolados, dificultando:</p>
+                    <ul style="font-size: 0.95em;">
+                        <li>Continuidade do cuidado</li>
+                        <li>Soberania informacional do paciente</li>
+                        <li>Interoperabilidade efetiva entre instituições</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: Motivação -->
+            <section>
+                <h2>Motivação</h2>
+                <div class="objective-item">
+                    <strong>Problema Estrutural</strong>
+                    <p>A fragmentação dos dados de saúde e a complexidade na gestão do consentimento do titular
+                        constituem barreiras críticas ao avanço da interoperabilidade no Brasil.</p>
+                </div>
+                <div class="objective-item">
+                    <strong>Abordagens Tradicionais</strong>
+                    <p>Resultam em controle limitado do paciente e geram preocupações crescentes quanto à privacidade e
+                        conformidade regulatória (LGPD).</p>
+                </div>
+                <div class="objective-item">
+                    <strong>Oportunidade de Inovação</strong>
+                    <p>Implementar tecnologia blockchain para garantir controle granular, privacidade e soberania dos
+                        dados pessoais de saúde.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: Problema de Pesquisa -->
+            <section>
+                <h2>Problema de Pesquisa</h2>
+                <div style="margin-top: 2em;">
+                    <p style="font-size: 1.2em; text-align: center; line-height: 1.8;">
+                        <strong>Como garantir eficiência, escalabilidade, segurança e privacidade a sistemas
+                            inteligentes de armazenamento de dados em saúde?</strong>
+                    </p>
+                </div>
+                <div class="spacer" style="margin-top: 3em;"></div>
+                <div class="highlight-box">
+                    <h3>Dimensões do Problema</h3>
+                    <ul style="font-size: 0.95em;">
+                        <li><strong>Eficiência:</strong> Processamento rápido sem overhead computacional excessivo</li>
+                        <li><strong>Escalabilidade:</strong> Suporte a grandes volumes de dados e muitos usuários</li>
+                        <li><strong>Segurança:</strong> Proteção contra acessos não autorizados e manipulação</li>
+                        <li><strong>Privacidade:</strong> Conformidade com LGPD e soberania do paciente</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: Objetivo Principal -->
+            <section>
+                <h2>Objetivo Principal</h2>
+                <div class="highlight-box" style="margin-top: 2em; font-size: 1.1em; line-height: 1.9;">
+                    <p>Desenvolver um <strong>modelo baseado em blockchain</strong> para promover <strong>controle
+                            transacional em operações de leitura e escrita</strong> de dados de saúde, viabilizando
+                        <span class="badge badge-blue">privacidade</span> <span class="badge">proteção</span> <span
+                            class="badge badge-accent">interoperabilidade</span> em sistemas de saúde inteligente
+                        distribuídos.</p>
+                </div>
+                <div class="spacer"></div>
+                <p style="font-size: 0.95em; text-align: center; color: var(--green-primary); font-weight: 600;">
+                    Materialização tecnológica do controle paciente-centrado sobre seus dados de saúde
+                </p>
+            </section>
+
+            <!-- SLIDE 6: Objetivos Específicos (Parte 1) -->
+            <section>
+                <h2>Objetivos Específicos - Parte 1</h2>
+                <div class="objective-item">
+                    <strong>1. Gerenciamento Granular de Consentimento</strong>
+                    <p>Os contratos inteligentes fornecem um registro granular e auditável de quem está autorizado a
+                        acessar os dados, a finalidade específica desse acesso e a duração exata. Os pacientes
+                        autorizam, negam ou revogam formalmente o acesso aos seus RPS a qualquer momento.</p>
+                </div>
+                <div class="objective-item">
+                    <strong>2. Registro de Eventos Imutável</strong>
+                    <p>Mantém um registro de auditoria imutável de cada solicitação de leitura, gravação e acesso em
+                        toda a rede, garantindo rastreabilidade total das operações.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 7: Objetivos Específicos (Parte 2) -->
+            <section>
+                <h2>Objetivos Específicos - Parte 2</h2>
+                <div class="objective-item">
+                    <strong>3. Armazenamento de Metadados Sensíveis On-Chain</strong>
+                    <p>Dados de saúde complexos são armazenados fora da blockchain. Os contratos inteligentes gerenciam
+                        os metadados on-chain, incluindo referências aos hashes CID dos arquivos armazenados no
+                        armazenamento distribuído (IPFS).</p>
+                </div>
+                <div class="objective-item">
+                    <strong>4. Implementação de "Direito ao Esquecimento"</strong>
+                    <p>Automação do unpinning (deleção) de dados do IPFS quando o tempo de consentimento expira,
+                        eliminando falha humana no controle de acessos e garantindo conformidade LGPD.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 8: Hipóteses de Pesquisa -->
+            <section>
+                <h2>Hipóteses de Pesquisa</h2>
+                <ul style="font-size: 0.9em; text-align: left;">
+                    <li class="fragment"><strong>H1:</strong> Otimizar estratégias de armazenamento e consulta de
+                        metadados sensíveis de dados de saúde em relação à literatura existente</li>
+                    <li class="fragment"><strong>H2:</strong> Desenvolver metadados de saúde como conjunto de chaves
+                        para linguagem de consulta avançada, criando atributos basilares e específicos para diferentes
+                        casos de uso</li>
+                    <li class="fragment"><strong>H3:</strong> Maximizar uso on-chain para registros imutáveis de
+                        consentimento e auditoria, garantindo privacidade via criptografia assimétrica</li>
+                    <li class="fragment"><strong>H4:</strong> Implementar gestão granular e auditável do consentimento,
+                        empoderando o paciente com controle total sobre acesso, duração e finalidade</li>
+                </ul>
+            </section>
+
+            <!-- SLIDE 9: Contexto - Blockchain -->
+            <section>
+                <h2>Contexto Técnico - Blockchain</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        graph TD
+                        A["Blockchain"] --> B["Algoritmos de Consenso"]
+                        A --> C["Finalidade da Transação"]
+                        A --> D["Redes Descentralizadas"]
+                        A --> E["Sub-redes"]
+                        A --> F["Tabelas Hash Distribuídas DHT"]
+                        A --> G["Contratos Inteligentes / Smart Contracts"]
+                    </div>
+                </div>
+                <p style="font-size: 0.9em; text-align: center; color: var(--dark-gray); margin-top: 1em;">
+                    <em>Arquitetura de blockchain com componentes principais para sistemas de saúde</em>
+                </p>
+            </section>
+
+            <!-- SLIDE 10: Contexto - Registros de Saúde -->
+            <section>
+                <h2>Contexto - Registros de Saúde</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        graph TD
+                        A["Registros de Saúde"] --> B["Prontuários Eletrônicos de Saúde - EHR"]
+                        A --> C["Registros de Saúde do Paciente - PHR"]
+                        A --> D["HL7 FHIR"]
+                        A --> E["OpenEHR"]
+                    </div>
+                </div>
+                <div class="two-column" style="margin-top: 2em;">
+                    <div>
+                        <h4 style="color: var(--green-primary);">RES (Registro Eletrônico de Saúde)</h4>
+                        <p style="font-size: 0.9em;">Estrutura eletrônica de registros de saúde coletados e armazenados
+                            em repositório, compartilhados em diferentes formatos digitais.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--green-primary);">PEC (Prontuário Eletrônico do Cidadão)</h4>
+                        <p style="font-size: 0.9em;">Dados obtidos por sensores, IoT e tecnologias móveis, totalmente
+                            controlados pelos titulares dos dados.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 11: Trabalhos Relacionados -->
+            <section>
+                <h2>Trabalhos Relacionados</h2>
+                <table style="font-size: 0.85em;">
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Lacuna Identificada</th>
+                            <th style="width: 55%;">Oportunidade de Pesquisa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Baixo ou inexistente processamento on-chain para RES</td>
+                            <td>Propor modelos para aumentar adoção de processamento on-chain com validação de dados
+                                cifrados/com hash</td>
+                        </tr>
+                        <tr>
+                            <td>Baixa especialização de técnicas de criptografia e blockchain para casos de uso RES</td>
+                            <td>Identificar principais casos de uso e fornecer orientações para adoção de blockchain
+                                especializada</td>
+                        </tr>
+                        <tr>
+                            <td>Uso de hash digest sem registro de consentimento formal</td>
+                            <td>Usar transações blockchain para permitir consentimento, negação e revogação formal de
+                                acesso</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- SLIDE 12: Solução Proposta - Entruster -->
+            <section>
+                <h2>Solução Proposta: Entruster</h2>
+                <div class="highlight-box">
+                    <h3>Justificativa da Escolha: Hyperledger Fabric</h3>
+                    <p>Optou-se por uma rede blockchain <strong>permissionada</strong> em detrimento de redes públicas:
+                    </p>
+                </div>
+                <ul style="font-size: 0.95em; margin-top: 1.5em;">
+                    <li><strong>Governança:</strong> Controle estrito sobre instituições que participam da rede</li>
+                    <li><strong>Desempenho:</strong> Maior taxa de transações e menor latência para fluxos de saúde em
+                        tempo real</li>
+                    <li><strong>Privacidade:</strong> Capacidade de isolar transações em canais específicos, garantindo
+                        acesso apenas a partes autorizadas</li>
+                    <li><strong>Escalabilidade:</strong> Arquitetura modular que suporta crescimento sem comprometer
+                        segurança</li>
+                </ul>
+            </section>
+
+            <!-- SLIDE 13: Arquitetura Entruster -->
+            <section>
+                <h2>Arquitetura da Plataforma INTEROPCHAIN</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        graph TD
+                        A["Plataforma INTEROPCHAIN"] --> B["Web/Mobile App<br />React/Flutter"]
+                        B --> C["API Gateway<br />Orchestrator<br />Nest.js"]
+                        C --> D["Módulos Core"]
+                        D --> E["Entruster<br />Golang + Hyperledger SDK"]
+                        E --> F["Rede Blockchain<br />Hyperledger Fabric"]
+                        E --> G["Validação ZKP + HL7 FHIR"]
+                        E --> H["Armazenamento On-Chain"]
+                        C --> I["Solicita Leitura/Escrita<br />de dados registros"]
+                        C --> J["Gestão de Consentimento<br />Eventos e Metadados"]
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 14: Componentes Arquitetura Detalhada -->
+            <section>
+                <h2>Componentes da Arquitetura</h2>
+                <div class="two-column" style="gap: 1.5em;">
+                    <div>
+                        <h4 style="color: var(--green-primary);">DataSteward</h4>
+                        <ul style="font-size: 0.85em;">
+                            <li>IPFS Client</li>
+                            <li>AddressTable DB</li>
+                            <li>validateHL7(file)</li>
+                            <li>storeOffChain(encryptedFile)</li>
+                            <li>saveMetadata(CID)</li>
+                            <li>requestAudit(action)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--green-primary);">Entruster</h4>
+                        <ul style="font-size: 0.85em;">
+                            <li>BlockchainProvider</li>
+                            <li>generateAudit(auditData)</li>
+                            <li>validateOnChainZKP(ciphertext)</li>
+                            <li>storeConsentPolicy(policy)</li>
+                            <li>merkleTreeValidation(hash)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="content-block" style="margin-top: 1.5em;">
+                    <h4 style="color: var(--green-primary);">SharedDataVault (SDV)</h4>
+                    <ul style="font-size: 0.9em;">
+                        <li><strong>GUID windowId:</strong> Identificador único da janela de acesso</li>
+                        <li><strong>DateTime expiration:</strong> Data/hora de expiração automática do acesso</li>
+                        <li><strong>Métodos:</strong> createWindow(), validateAccess(), requestUserPermission(),
+                            invalidateExpired(), revokeAccess()</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 15: Metadados como Chave Propulsora -->
+            <section>
+                <h2>Metadados como Chave Propulsora</h2>
+                <div class="highlight-box">
+                    <p style="font-size: 1em;">Em sistemas de saúde inteligentes, os metadados funcionam como o
+                        <strong>alicerce para interoperabilidade, governança de segurança e viabilidade de análises
+                            avançadas</strong> utilizando engenharia de dados e machine learning.</p>
+                </div>
+                <div class="spacer"></div>
+                <div class="two-column">
+                    <div>
+                        <h4 style="color: var(--green-primary);">Gestão de Heterogeneidade</h4>
+                        <ul style="font-size: 0.9em;">
+                            <li>Informação "Pronta para Uso"</li>
+                            <li>Descrições sem análise de dados brutos</li>
+                            <li>Essencial para Big Data</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--green-primary);">Conexão em Data Lakes</h4>
+                        <ul style="font-size: 0.9em;">
+                            <li>Catálogo de registros</li>
+                            <li>Conexões significativas</li>
+                            <li>Relacionamento entre dados</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 16: Governança e Segurança -->
+            <section>
+                <h2>Governança e Segurança</h2>
+                <div class="objective-item">
+                    <strong>Escalabilidade</strong>
+                    <p>Armazenar dados pesados (imagens médicas, sinais ECG) no blockchain é proibitivo. O sistema
+                        registra apenas metadados essenciais para provar existência e integridade.</p>
+                </div>
+                <div class="objective-item">
+                    <strong>Âncora de Confiança</strong>
+                    <p>Metadados on-chain incluem CID (IPFS), prova ZKP de validade estrutural e registros de
+                        consentimento (quem, quanto tempo, para quê).</p>
+                </div>
+                <div class="objective-item">
+                    <strong>Auditabilidade</strong>
+                    <p>Trilha de auditoria imutável onde cada operação de leitura/escrita é rastreada e validada
+                        conforme LGPD.</p>
+                </div>
+            </section>
+
+            <!-- SLIDE 17: IA Confiável e Pesquisa -->
+            <section>
+                <h2>Fomento à Pesquisa Clínica e IA Confiável</h2>
+                <div class="content-block">
+                    <p>Metadados de alta qualidade permitem que sistemas de IA e ML funcionem eficazmente em estudos
+                        multicêntricos via padronização OMOP CDM.</p>
+                </div>
+                <div class="spacer"></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em;">
+                    <div class="highlight-box" style="padding: 1.2em;">
+                        <h4 style="color: var(--blue-royal); margin-bottom: 0.8em;">Equidade (Fairness)</h4>
+                        <p style="font-size: 0.9em;">Registram características protegidas para identificar e mitigar
+                            vieses algorítmicos.</p>
+                    </div>
+                    <div class="highlight-box" style="padding: 1.2em;">
+                        <h4 style="color: var(--blue-royal); margin-bottom: 0.8em;">Privacidade</h4>
+                        <p style="font-size: 0.9em;">Rastreiam informações identificáveis e histórico de transformações.
+                        </p>
+                    </div>
+                    <div class="highlight-box" style="padding: 1.2em;">
+                        <h4 style="color: var(--blue-royal); margin-bottom: 0.8em;">Transparência</h4>
+                        <p style="font-size: 0.9em;">Documentam fontes, processos analíticos e lógica das decisões de
+                            IA.</p>
+                    </div>
+                    <div class="highlight-box" style="padding: 1.2em;">
+                        <h4 style="color: var(--blue-royal); margin-bottom: 0.8em;">Accountability</h4>
+                        <p style="font-size: 0.9em;">Histórico de versões e intervenções humanas para auditoria.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 18: Metadados Basilares -->
+            <section>
+                <h2>Conjunto de Metadados Basilares</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; font-size: 0.9em;">
+                    <div class="content-block">
+                        <h4 style="color: var(--green-primary); margin-bottom: 1em;">Identificadores</h4>
+                        <ul style="margin: 0; padding-left: 1.5em;">
+                            <li><code>patient_id</code></li>
+                            <li><code>issuer_id</code></li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4 style="color: var(--green-primary); margin-bottom: 1em;">Localização e Integridade</h4>
+                        <ul style="margin: 0; padding-left: 1.5em;">
+                            <li>Referência DS/IPFS</li>
+                            <li>Merkle Root</li>
+                            <li>Prova ZKP</li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4 style="color: var(--green-primary); margin-bottom: 1em;">Temporalidade</h4>
+                        <ul style="margin: 0; padding-left: 1.5em;">
+                            <li><code>timestamp</code></li>
+                            <li><code>Texp</code> (TTL)</li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4 style="color: var(--green-primary); margin-bottom: 1em;">Consentimento</h4>
+                        <ul style="margin: 0; padding-left: 1.5em;">
+                            <li><code>requester_id</code></li>
+                            <li><code>finality</code></li>
+                            <li><code>data_scope</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 19: Casos de Uso - ECG -->
+            <section>
+                <h2>Caso de Uso: Eletrocardiograma (ECG)</h2>
+                <div class="use-cases-grid">
+                    <div class="use-case-card">
+                        <h4>Administrativos</h4>
+                        <ul>
+                            <li>GUID</li>
+                            <li>Criador/Proprietário</li>
+                            <li>Direitos de acesso</li>
+                            <li>Termos de acesso</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Proveniência do Dado</h4>
+                        <ul>
+                            <li>Número de leads</li>
+                            <li>Frequência amostragem</li>
+                            <li>Método aquisição</li>
+                            <li>Algoritmo criptografia</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Descritivos/Clínicos</h4>
+                        <ul>
+                            <li>Formato arquivo</li>
+                            <li>Dados demográficos</li>
+                            <li>Índices HRV</li>
+                            <li>Arritmias detectadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 20: Casos de Uso - Medicina do Sono -->
+            <section>
+                <h2>Caso de Uso: Medicina do Sono</h2>
+                <div class="use-cases-grid">
+                    <div class="use-case-card">
+                        <h4>Perfilização de Biossinais (FHIR)</h4>
+                        <ul>
+                            <li>Saturação O2 (SpO2)</li>
+                            <li>HRV (variabilidade freq. card.)</li>
+                            <li>PPG (fotopletismograma)</li>
+                            <li>ECG integrado</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Contexto Clínico</h4>
+                        <ul>
+                            <li>Registros estruturados HL7 FHIR</li>
+                            <li>Distúrbios do sono</li>
+                            <li>Análise neutrosófica</li>
+                            <li>Reconhecimento desvios</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 21: Casos de Uso - Diabetes -->
+            <section>
+                <h2>Caso de Uso: Índice de Glicemia e Insulina (Diabetes)</h2>
+                <div class="use-cases-grid">
+                    <div class="use-case-card">
+                        <h4>Métricas de Controle</h4>
+                        <ul>
+                            <li>Níveis de glicose</li>
+                            <li>Doses de insulina</li>
+                            <li>Indicadores qualidade registros</li>
+                            <li>Trends temporais</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Fluxo de Atendimento</h4>
+                        <ul>
+                            <li>Nível de atenção (primária/secundária/terciária)</li>
+                            <li>Sistema origem</li>
+                            <li>Localização geográfica</li>
+                            <li>Mapeamento institucional</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Dados para FHE</h4>
+                        <ul>
+                            <li>Vetores criptografados</li>
+                            <li>Cálculos agregados</li>
+                            <li>Sem descriptografia individual</li>
+                            <li>Análises privadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 22: Casos de Uso - RES/PEC -->
+            <section>
+                <h2>Caso de Uso: Registro Eletrônico de Saúde (RES) e Prontuário Eletrônico do Cidadão (PEC)</h2>
+                <div class="use-cases-grid">
+                    <div class="use-case-card">
+                        <h4>Estruturais (HL7 FHIR)</h4>
+                        <ul>
+                            <li>Tipo de recurso</li>
+                            <li>Status</li>
+                            <li>Categoria</li>
+                            <li>IDs externos</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Soberania</h4>
+                        <ul>
+                            <li>Autenticação SMART on FHIR</li>
+                            <li>Logs de revogação</li>
+                            <li>Controle paciente</li>
+                            <li>Delegação acesso</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card">
+                        <h4>Descoberta (Data Lake)</h4>
+                        <ul>
+                            <li>Descrição arquivo</li>
+                            <li>Região corpo (imagens)</li>
+                            <li>Tipo dispositivo</li>
+                            <li>Configuração equipamento</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 23: Insights e Recomendações -->
+            <section>
+                <h2>Insights e Recomendações Estratégicas</h2>
+                <div class="highlight-box">
+                    <h3>Otimização de Performance e Escalabilidade</h3>
+                    <p style="font-size: 0.95em;">Introduzir o <code>CID</code> (Content Identifier - endereço arquivo
+                        criptografado no IPFS) devolvendo o endereçamento dos arquivos juntamente com os metadados
+                        essenciais <strong>diretamente para o SDV</strong>.</p>
+                </div>
+                <div class="content-block" style="margin-top: 1.5em;">
+                    <h3 style="color: var(--green-primary);">Benefícios da Estratégia</h3>
+                    <ul style="font-size: 0.95em;">
+                        <li><strong>Escalabilidade:</strong> Reduz overhead de lookups adicionais no blockchain</li>
+                        <li><strong>Latência:</strong> Acesso direto ao arquivo com uma única transação</li>
+                        <li><strong>Soberania:</strong> Paciente mantém controle sobre deleção automática (unpinning)
+                        </li>
+                        <li><strong>Conformidade LGPD:</strong> "Direito ao Esquecimento" automatizado</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 24: Avaliação do Software - Critério 1 -->
+            <section>
+                <h2>Avaliação do Software - Parte 1</h2>
+                <div class="evaluation-item">
+                    <h4>❶ Problemas de Pesquisa Resolvidos</h4>
+                    <p>
+                        <strong>Pergunta:</strong> Quais problemas de pesquisa os autores resolveram por meio de
+                        ferramentas de software?
+                    </p>
+                    <p style="margin-top: 1em;">
+                        <strong>Resposta:</strong> O Entruster resolve <strong>três problemas fundamentais</strong>:
+                    </p>
+                    <ul style="margin-top: 0.8em; padding-left: 2em;">
+                        <li><strong>Fragmentação de dados:</strong> Integração de dados de saúde em silos via blockchain
+                            permissionada</li>
+                        <li><strong>Ausência de controle granular:</strong> Implementação de consentimento
+                            paciente-centrado através de Smart Contracts</li>
+                        <li><strong>Conformidade regulatória:</strong> Auditoria imutável e "Direito ao Esquecimento"
+                            automatizado (LGPD)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 25: Avaliação do Software - Critério 2 -->
+            <section>
+                <h2>Avaliação do Software - Parte 2</h2>
+                <div class="evaluation-item">
+                    <h4>❷ Solução de Software Desenvolvida</h4>
+                    <p>
+                        <strong>Pergunta:</strong> Qual a solução de software desenvolvida para tratar o problema?
+                    </p>
+                    <p style="margin-top: 1em;">
+                        <strong>Resposta:</strong> Plataforma <strong>INTEROPCHAIN - Módulo Entruster</strong>
+                    </p>
+                    <ul style="margin-top: 0.8em; padding-left: 2em; font-size: 0.95em;">
+                        <li><strong>Arquitetura:</strong> API Gateway (Nest.js) + Smart Contracts (Golang) em
+                            Hyperledger Fabric</li>
+                        <li><strong>Armazenamento Híbrido:</strong> Metadados on-chain (blockchain) + Dados off-chain
+                            (IPFS/DataSteward)</li>
+                        <li><strong>Governança:</strong> Contratos inteligentes para orquestração automática de
+                            consentimento, validação ZKP e auditoria</li>
+                        <li><strong>Integração FHIR:</strong> Validação e padronização HL7 FHIR + HL7 V2 para
+                            interoperabilidade semântica</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 26: Avaliação do Software - Critério 3 -->
+            <section>
+                <h2>Avaliação do Software - Parte 3</h2>
+                <div class="evaluation-item">
+                    <h4>❸ Ferramentas, Linguagens e Bibliotecas</h4>
+                    <p>
+                        <strong>Pergunta:</strong> Quais ferramentas (linguagens, bibliotecas, etc.) foram utilizadas no
+                        desenvolvimento?
+                    </p>
+                </div>
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; margin-top: 1.5em; font-size: 0.9em;">
+                    <div class="content-block">
+                        <h4 style="color: var(--green-primary);">Backend & Blockchain</h4>
+                        <ul style="margin: 0;">
+                            <li><strong>Linguagem:</strong> Golang + Node.js</li>
+                            <li><strong>Framework:</strong> Nest.js</li>
+                            <li><strong>Blockchain:</strong> Hyperledger Fabric</li>
+                            <li><strong>SDK:</strong> Fabric SDK (Go)</li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <h4 style="color: var(--green-primary);">Frontend & Dados</h4>
+                        <ul style="margin: 0;">
+                            <li><strong>Web:</strong> React.js</li>
+                            <li><strong>Mobile:</strong> Flutter</li>
+                            <li><strong>Armazenamento:</strong> IPFS</li>
+                            <li><strong>Validação:</strong> HL7 FHIR + ZKP</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="content-block" style="margin-top: 1.5em;">
+                    <h4 style="color: var(--green-primary);">Criptografia & Segurança</h4>
+                    <ul style="font-size: 0.9em;">
+                        <li><strong>Criptografia Assimétrica:</strong> RSA / ECDSA para gerenciamento de chaves</li>
+                        <li><strong>Zero-Knowledge Proof (ZKP):</strong> Validação estrutural sem exposição de dados
+                        </li>
+                        <li><strong>Hash Functions:</strong> Merkle Root para integridade de dados</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 27: Conclusão -->
+            <section>
+                <h2>Conclusão</h2>
+                <div class="conclusion-section">
+                    <h3>Contribuições Principais</h3>
+                    <ul style="font-size: 0.95em;">
+                        <li><strong>Modelo Inovador:</strong> Primeira abordagem integrada de blockchain + metadados
+                            on-chain + armazenamento distribuído para saúde</li>
+                        <li><strong>Controle Paciente-Centrado:</strong> Smart Contracts implementam granularidade total
+                            sobre quem acessa, quando e para quê</li>
+                        <li><strong>Conformidade LGPD:</strong> Auditoria imutável + Direito ao Esquecimento
+                            automatizado</li>
+                        <li><strong>Interoperabilidade Semântica:</strong> Integração HL7 FHIR com validação on-chain
+                        </li>
+                        <li><strong>Escalabilidade Comprovada:</strong> Arquitetura híbrida suporta Big Data de saúde
+                            sem overhead proibitivo</li>
+                    </ul>
+                </div>
+                <div class="spacer"></div>
+                <p style="text-align: center; font-size: 1.1em; color: var(--green-primary); font-weight: 600;">
+                    <strong>Transformando dados de saúde fragmentados em ativos estratégicos compartilháveis, validados
+                        e eticamente governados.</strong>
+                </p>
+            </section>
+
+            <!-- SLIDE 28: Próximos Passos -->
+            <section>
+                <h2>Próximos Passos e Perspectivas</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em;">
+                    <div class="objective-item">
+                        <strong>Curto Prazo (3-6 meses)</strong>
+                        <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
+                            <li>Implementação core dos Smart Contracts</li>
+                            <li>Validação FHIR + ZKP</li>
+                            <li>Testes unitários e integração</li>
+                        </ul>
+                    </div>
+                    <div class="objective-item">
+                        <strong>Médio Prazo (6-12 meses)</strong>
+                        <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
+                            <li>Casos de uso piloto (ECG, Diabetes)</li>
+                            <li>Validação clínica</li>
+                            <li>Conformidade regulatória</li>
+                        </ul>
+                    </div>
+                    <div class="objective-item">
+                        <strong>Longo Prazo (12+ meses)</strong>
+                        <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
+                            <li>Escalabilidade em múltiplas regiões</li>
+                            <li>Análises IA/ML federadas</li>
+                            <li>Adoção nacional/internacional</li>
+                        </ul>
+                    </div>
+                    <div class="objective-item">
+                        <strong>Pesquisa Futura</strong>
+                        <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
+                            <li>Linguagens de consulta especializadas</li>
+                            <li>Otimização de metadados</li>
+                            <li>Interoperabilidade cross-chain</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 29: Referências -->
+            <section>
+                <h2>Referências Técnicas</h2>
+                <div style="text-align: left; font-size: 0.85em; line-height: 2;">
+                    <p><strong>Blockchain & Hyperledger:</strong></p>
+                    <ul>
+                        <li>Hyperledger Fabric Official Documentation (v2.0+)</li>
+                        <li>Smart Contracts e Chaincodes em Golang</li>
+                    </ul>
+                    <p style="margin-top: 1.5em;"><strong>Saúde Digital & Interoperabilidade:</strong></p>
+                    <ul>
+                        <li>HL7 FHIR R4 Specification</li>
+                        <li>OMOP Common Data Model (CDM)</li>
+                        <li>Lei Geral de Proteção de Dados (LGPD) - Lei 13.709/2018</li>
+                    </ul>
+                    <p style="margin-top: 1.5em;"><strong>Criptografia & Segurança:</strong></p>
+                    <ul>
+                        <li>Zero-Knowledge Proofs (ZKP)</li>
+                        <li>Merkle Trees e Hash Functions</li>
+                        <li>IPFS & Content Addressing (CID)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SLIDE 30: Agradecimentos -->
+            <section class="title-slide">
+                <h1 style="font-size: 2.5em;">Obrigado!</h1>
+                <p class="subtitle">Entruster: Controle Transacional em Sistemas de Saúde Inteligentes Distribuídos</p>
+                <div class="author-info" style="margin-top: 3em;">
+                    <p><strong>Plataforma INTEROPCHAIN</strong></p>
+                    <p>Privacidade • Proteção • Interoperabilidade</p>
+                    <p style="margin-top: 1.5em; font-size: 0.9em; color: rgba(255, 255, 255, 0.7);">
+                        Questões e Discussão
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/notes/notes.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/markdown/markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+
+    <script>
+        // Inicializar Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { useMaxWidth: true }
+        });
+
+        // Inicializar Reveal.js
+        Reveal.initialize({
+            hash: true,
+            width: 1200,
+            height: 800,
+            margin: 0.15,
+            minScale: 0.5,
+            maxScale: 3.0,
+            touch: true,
+            keyboard: true,
+            center: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            overview: true,
+            slideNumber: true,
+            preloadIframes: true,
+            plugins: [RevealNotes, RevealMarkdown, RevealHighlight],
+            pdfSeparateFragments: true
+        });
+
+        // Adicionar controles de zoom para diagramas Mermaid
+        document.addEventListener('DOMContentLoaded', function () {
+            const mermaidContainers = document.querySelectorAll('.mermaid-container');
+
+            mermaidContainers.forEach((container, index) => {
+                const mermaidDiv = container.querySelector('.mermaid');
+                if (mermaidDiv) {
+                    const controls = document.createElement('div');
+                    controls.className = 'diagram-controls';
+                    controls.innerHTML = `
+                        <button class="diagram-btn" onclick="zoomMermaid(${index}, 1.2)">🔍+</button>
+                        <button class="diagram-btn" onclick="zoomMermaid(${index}, 0.8)">🔍−</button>
+                        <button class="diagram-btn" onclick="resetMermaid(${index})">Reset</button>
+                    `;
+                    container.appendChild(controls);
+
+                    // Permitir drag para deslocar
+                    let isDragging = false;
+                    let startX, startY;
+                    let translateX = 0, translateY = 0;
+
+                    mermaidDiv.addEventListener('mousedown', (e) => {
+                        isDragging = true;
+                        startX = e.clientX;
+                        startY = e.clientY;
+                    });
+
+                    document.addEventListener('mousemove', (e) => {
+                        if (isDragging && mermaidDiv) {
+                            const deltaX = e.clientX - startX;
+                            const deltaY = e.clientY - startY;
+                            translateX += deltaX;
+                            translateY += deltaY;
+                            mermaidDiv.style.transform = `translate(${translateX}px, ${translateY}px)`;
+                            startX = e.clientX;
+                            startY = e.clientY;
+                        }
+                    });
+
+                    document.addEventListener('mouseup', () => {
+                        isDragging = false;
+                    });
+                }
+            });
+        });
+
+        // Funções de zoom para Mermaid
+        function zoomMermaid(index, factor) {
+            const containers = document.querySelectorAll('.mermaid-container');
+            const mermaidDiv = containers[index].querySelector('.mermaid');
+            const currentScale = parseFloat(mermaidDiv.style.transform.match(/scale\(([\d.]+)\)/)?.[1] || 1);
+            const newScale = Math.max(0.5, Math.min(3, currentScale * factor));
+            mermaidDiv.style.transform = `scale(${newScale})`;
+        }
+
+        function resetMermaid(index) {
+            const containers = document.querySelectorAll('.mermaid-container');
+            const mermaidDiv = containers[index].querySelector('.mermaid');
+            mermaidDiv.style.transform = 'scale(1) translate(0, 0)';
+        }
+
+        // Melhorar navegação com teclas de atalho
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'f') {
+                // Toggle fullscreen de diagrama
+                const mermaidContainers = document.querySelectorAll('.mermaid-container');
+                const activeMermaid = document.querySelector('.mermaid-container:hover');
+                if (activeMermaid) {
+                    activeMermaid.requestFullscreen?.();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
