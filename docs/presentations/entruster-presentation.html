@@ -671,33 +671,21 @@
 
             <!-- SLIDE 6: Objetivos Específicos (Parte 1) -->
             <section>
-                <h2>Objetivos Específicos - Parte 1</h2>
+                <h2>Objetivos Específicos</h2>
                 <div class="objective-item">
                     <strong>1. Gerenciamento Granular de Consentimento</strong>
-                    <p>Os contratos inteligentes fornecem um registro granular e auditável de quem está autorizado a
-                        acessar os dados, a finalidade específica desse acesso e a duração exata. Os pacientes
-                        autorizam, negam ou revogam formalmente o acesso aos seus RPS a qualquer momento.</p>
+                    <p>os contratos inteligentes são a principal ferramenta para o gerenciamento de consentimento centrado no paciente. Eles fornecem um registro granular e auditável de quem está autorizado a acessar os dados, a finalidade específica desse acesso e a duração exata (data de expiração) pela qual a permissão é válida. Os pacientes usam esses contratos para autorizar, negar ou revogar formalmente o acesso aos seus Registros Pessoais de Saúde (RPS) a qualquer momento</p>
                 </div>
                 <div class="objective-item">
                     <strong>2. Registro de Eventos Imutável</strong>
                     <p>Mantém um registro de auditoria imutável de cada solicitação de leitura, gravação e acesso em
                         toda a rede, garantindo rastreabilidade total das operações.</p>
                 </div>
-            </section>
-
-            <!-- SLIDE 7: Objetivos Específicos (Parte 2) -->
-            <section>
-                <h2>Objetivos Específicos - Parte 2</h2>
                 <div class="objective-item">
                     <strong>3. Armazenamento de Metadados Sensíveis On-Chain</strong>
                     <p>Dados de saúde complexos são armazenados fora da blockchain. Os contratos inteligentes gerenciam
                         os metadados on-chain, incluindo referências aos hashes CID dos arquivos armazenados no
                         armazenamento distribuído (IPFS).</p>
-                </div>
-                <div class="objective-item">
-                    <strong>4. Implementação de "Direito ao Esquecimento"</strong>
-                    <p>Automação do unpinning (deleção) de dados do IPFS quando o tempo de consentimento expira,
-                        eliminando falha humana no controle de acessos e garantindo conformidade LGPD.</p>
                 </div>
             </section>
 
@@ -705,49 +693,17 @@
             <section>
                 <h2>Hipóteses de Pesquisa</h2>
                 <ul style="font-size: 0.9em; text-align: left;">
-                    <li class="fragment"><strong>H1:</strong> Otimizar estratégias de armazenamento e consulta de
-                        metadados sensíveis de dados de saúde em relação à literatura existente</li>
-                    <li class="fragment"><strong>H2:</strong> Desenvolver metadados de saúde como conjunto de chaves
-                        para linguagem de consulta avançada, criando atributos basilares e específicos para diferentes
-                        casos de uso</li>
-                    <li class="fragment"><strong>H3:</strong> Maximizar uso on-chain para registros imutáveis de
-                        consentimento e auditoria, garantindo privacidade via criptografia assimétrica</li>
-                    <li class="fragment"><strong>H4:</strong> Implementar gestão granular e auditável do consentimento,
-                        empoderando o paciente com controle total sobre acesso, duração e finalidade</li>
+                    <li class="fragment"><strong>H1:</strong> Foi encontrada uma oportunidade para otimizar estratégias de armazenamento e consulta de metadados sensíveis de dados de saúde comparada a literatura existente; </li>
+                    <li class="fragment"><strong>H2:</strong> Dentro do contexto da pesquisa, objetiva-se desenvolver os metadados de saúde como um conjunto de chaves que serão utilizados pela linguagem de consulta a ser definida nos próximos passos, com finalidade de desenvolver um conjunto de atributos basilares e específicos para diferentes casos de uso em saúde; </li>
+                    <li class="fragment"><strong>H3:</strong> Visa-se maximizar o uso on-chain para registros imutáveis de consentimento e auditoria de eventos, além de armazenamento de metadados imprescindíveis para o contexto da interoperabilidade, garantindo a privacidade dos dados através de criptografia avançada gerida por chaves assimétricas;</li>
+                    <li class="fragment"><strong>H4:</strong> Com Smart Contracts, garante-se uma gestão granular e auditável do consentimento, empoderando o paciente com total controle sobre quem acessa seus dados, por quanto tempo e para qual finalidade;</li>
+                    <li class="fragment"><strong>H5:</strong> A blockchain será utilizada estrategicamente para registrar metadados essenciais on-chain e garantir a governança. Isso inclui a (i) imutabilidade dos registros de consentimento do paciente para leitura/escrita a provedores de saúde, o (ii) registro de eventos dos fluxos de inserção e obtenção de dados off-chain, e os (iii) metadados sensíveis relacionados a RES (Registro Eletrônico de Saúde) e PEC (Prontuário Eletrônico do Cidadão), juntamente com o hashes validados dos dados HL7 FHIR. </li>
                 </ul>
-            </section>
-
-            <!-- SLIDE 9: Contexto - Blockchain -->
-            <section>
-                <h2>Contexto Técnico - Blockchain</h2>
-                <div class="mermaid-container">
-                    <div class="mermaid">
-                        graph TD
-                        A["Blockchain"] --> B["Algoritmos de Consenso"]
-                        A --> C["Finalidade da Transação"]
-                        A --> D["Redes Descentralizadas"]
-                        A --> E["Sub-redes"]
-                        A --> F["Tabelas Hash Distribuídas DHT"]
-                        A --> G["Contratos Inteligentes / Smart Contracts"]
-                    </div>
-                </div>
-                <p style="font-size: 0.9em; text-align: center; color: var(--dark-gray); margin-top: 1em;">
-                    <em>Arquitetura de blockchain com componentes principais para sistemas de saúde</em>
-                </p>
             </section>
 
             <!-- SLIDE 10: Contexto - Registros de Saúde -->
             <section>
-                <h2>Contexto - Registros de Saúde</h2>
-                <div class="mermaid-container">
-                    <div class="mermaid">
-                        graph TD
-                        A["Registros de Saúde"] --> B["Prontuários Eletrônicos de Saúde - EHR"]
-                        A --> C["Registros de Saúde do Paciente - PHR"]
-                        A --> D["HL7 FHIR"]
-                        A --> E["OpenEHR"]
-                    </div>
-                </div>
+                <h2>Tipos de registros de Saúde</h2>
                 <div class="two-column" style="margin-top: 2em;">
                     <div>
                         <h4 style="color: var(--green-primary);">RES (Registro Eletrônico de Saúde)</h4>
@@ -760,6 +716,25 @@
                             controlados pelos titulares dos dados.</p>
                     </div>
                 </div>
+            </section>
+
+            <!-- SLIDE 9: Contexto - Blockchain -->
+            <section>
+                <h2>Governança de Contratos Inteligentes</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        graph TD
+                        A["Blockchain"] --> B["Algoritmos de Consenso"]
+                        A --> C["Finalidade da Transação"]
+                        A --> D["Redes Descentralizadas"]
+                        A --> E["Sub-redes"]
+                        A --> F["Tabelas Hash Distribuídas DHT"]
+                        A --> G["Contratos Inteligentes / Smart Contracts"]
+                    </div>
+                </div>
+                <p style="font-size: 0.9em; text-align: center; color: var(--dark-gray); margin-top: 1em;">
+                    <em>No Entruster, os Contratos Inteligentes (implementados como Chaincodes na plataforma Hyperledger Fabric) servem como a camada de governança programável que automatiza as regras de segurança, validação e consentimento diretamente na blockchain. Seu papel é fundamental para a transição de uma abordagem tradicional de blockchain "apenas para armazenamento" para uma que processa e valida ativamente os registros de saúde.</em>
+                </p>
             </section>
 
             <!-- SLIDE 11: Trabalhos Relacionados -->
@@ -794,11 +769,33 @@
 
             <!-- SLIDE 12: Solução Proposta - Entruster -->
             <section>
-                <h2>Solução Proposta: Entruster</h2>
-                <div class="highlight-box">
-                    <h3>Justificativa da Escolha: Hyperledger Fabric</h3>
-                    <p>Optou-se por uma rede blockchain <strong>permissionada</strong> em detrimento de redes públicas:
-                    </p>
+                <h2>Solução proposta: Entruster</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        flowchart LR
+                        subgraph Modulos_Core["Módulos Core"]
+                                Entr["Entruster (Chaincodes + ZKP Verifier)"]
+                        end
+                        subgraph Persistencia["Camada de Persistência e Governança"]
+                                Blockchain[("Hyperledger Fabric")]
+                        end
+                        subgraph INTEROPCHAIN_Platform["Plataforma INTEROPCHAIN"]
+                            direction TB
+                                UI["Web / Mobile App<br>(React / Flutter)"]
+                                Gateway["API Gateway / Orchestrator<br>(Nest.js / Go)"]
+                                Modulos_Core
+                                Persistencia
+                        end
+                            UI -- HTTPS/JSON --> Gateway
+                            Gateway -- Solicita visualização de dados de auditoria/logging --> Entr
+                            Entr -- Valida ZKP (HL7 FHIR) --> Entr
+                            Entr -- "Realiza contratos para armazenamento On-Chain" --> Blockchain
+                            Entr -- Realiza unpinning de arquivos --> Blockchain
+
+                            style Blockchain fill:#fff9c4,stroke:#fbc02d
+                            style Modulos_Core fill:#e1f5fe,stroke:#01579b
+                            style Persistencia fill:#fff9c4,stroke:#fbc02d
+                    </div>
                 </div>
                 <ul style="font-size: 0.95em; margin-top: 1.5em;">
                     <li><strong>Governança:</strong> Controle estrito sobre instituições que participam da rede</li>
@@ -811,21 +808,130 @@
                 </ul>
             </section>
 
+            
+
             <!-- SLIDE 13: Arquitetura Entruster -->
             <section>
                 <h2>Arquitetura da Plataforma INTEROPCHAIN</h2>
                 <div class="mermaid-container">
                     <div class="mermaid">
                         graph TD
-                        A["Plataforma INTEROPCHAIN"] --> B["Web/Mobile App<br />React/Flutter"]
-                        B --> C["API Gateway<br />Orchestrator<br />Nest.js"]
-                        C --> D["Módulos Core"]
-                        D --> E["Entruster<br />Golang + Hyperledger SDK"]
-                        E --> F["Rede Blockchain<br />Hyperledger Fabric"]
-                        E --> G["Validação ZKP + HL7 FHIR"]
-                        E --> H["Armazenamento On-Chain"]
-                        C --> I["Solicita Leitura/Escrita<br />de dados registros"]
-                        C --> J["Gestão de Consentimento<br />Eventos e Metadados"]
+                            %% Definição de Estilos Gerais
+                            classDef default fill:#f9f9f9,stroke:#333,stroke-width:1px;
+                            classDef steward fill:#d0e1fd,stroke:#387ad6,stroke-width:2px;
+                            classDef crypto fill:#ffe3ec,stroke:#e91e63,stroke-width:2px;
+                            classDef storage fill:#fff1cb,stroke:#f39c12,stroke-width:2px;
+                            classDef network fill:#e3fcef,stroke:#2ecc71,stroke-width:2px;
+
+                            %% --- BLOCO 1: USUÁRIOS E ORIGEM ---
+                            subgraph Bloco_Origem [" "]
+                                Sensor["⌚ Sensor 🔒"]
+                            end
+                            class HomoCalc crypto;
+
+                            %% --- BLOCO 2: DATA STEWARD ---
+                            subgraph Bloco_Steward [" "]
+                                Steward["☁️ Data Steward"]
+                            end
+                            class Steward steward;
+
+                            %% --- BLOCO 3: ARMAZENAMENTO OFF-CHAIN ---
+                            subgraph Circulo_OffChain ["Ambiente IPFS"]
+                                OffData["🛢️ Off-Chain Data 🔒"]
+                                IPFS["🕸️ IPFS Network"]
+                                Vault["📄 Shared Data Vault 🔒"]
+                            end
+                            class OffData,Vault storage;
+                            class IPFS network;
+
+                            %% --- BLOCO 4: ARMAZENAMENTO ON-CHAIN ---
+                            subgraph Circulo_OnChain ["Ambiente Blockchain"]
+                                OnMeta1["🛢️ Entruster 🔒"]
+                                BC["⛓️ Blockchain Network"]
+                                OnMeta2["🛢️ On-Chain Metadata 🔒"]
+                            end
+                            class OnMeta1,OnMeta2 storage;
+                            class BC network;
+
+                            %% --- BLOCO 5: INSTITUIÇÃO DE SAÚDE ---
+                            subgraph Bloco_Saude [" "]
+                                Hospital["🏥 Health Institution"]
+                            end
+
+                            %% --- FLUXOS E CONEXÕES ---
+
+                            %% Origem para o Data Steward
+                            Sensor --> Steward
+
+                            %% Data Steward dividindo os dados
+                            Steward -->|Upload| OffData
+                            Steward -->|Registro| OnMeta1
+
+                            %% Fluxo Superior (Off-Chain)
+                            OffData --- IPFS
+                            IPFS --- Vault
+                            Vault -->|⏱️ Acesso por Tempo Limitado| Hospital
+
+                            %% Fluxo Inferior (On-Chain)
+                            OnMeta1 --- OnMeta2
+                            OnMeta2 --- BC
+                            BC --> Hospital
+
+                            %% Estilizando os subgráficos para parecerem divisões limpas
+                            style Bloco_Origem fill:none,stroke:#bbb,stroke-dasharray: 5 5
+                            style Bloco_Steward fill:none,stroke:#bbb,stroke-dasharray: 5 5
+                            style Circulo_OffChain fill:none,stroke:#bbb,stroke-dasharray: 5 5
+                            style Circulo_OnChain fill:none,stroke:#bbb,stroke-dasharray: 5 5
+                            style Bloco_Saude fill:none,stroke:#bbb,stroke-dasharray: 5
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Arquitetura da Plataforma INTEROPCHAIN</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        sequenceDiagram
+
+                        autonumber
+                        participant W as Wearable / Borda (Saúde)
+                        participant DS as Data Steward
+                        participant IPFS as Rede IPFS
+                        participant ENT as Entruster (Blockchain)
+                        participant SDV as Shared Data Vault
+                        participant PAC as Paciente (Dono do Dado)
+                        participant REQ as Requisitante (Médico/Pesquisa)
+
+                        Note over W, ENT: Fase 1: Ingestão e Armazenamento (RES/PEC)
+                        W->>DS: Envia HL7 FHIR Bruto (RES/PEC)
+                        DS->>ENT: Valida estrutura HL7 (ZKP + Merkle Tree)
+                        DS->>ENT: Solicita Auditoria de Inserção (Attempt Log)
+                        ENT-->>ENT: Gera Log: ID Paciente, ID Entidade, Validade
+                        DS->>DS: Criptografa HL7 Bruto com PK do Paciente
+                        DS->>IPFS: Armazena Arquivo Criptografado (JSON PHR)
+                        IPFS-->>DS: Retorna Endereço (CID)
+                        DS->>DS: Armazena CID, Metadados e Índices (Tabela Address)
+                        DS->>ENT: Grava CID, Metadados e registro de auditoria On-Chain
+                        ENT-->>ENT: Registra Auditoria e Metadados On-Chain
+
+                        Note over SDV, REQ: Fase 2: Compartilhamento (Shared Data Vault)
+                        REQ->>SDV: Solicita Acesso (Data Range / Lotes)
+                        SDV->>PAC: Solicita Permissão (Notificação)
+                        PAC-->>SDV: Autoriza Compartilhamento
+                        SDV->>ENT: Registra Política de Consentimento On-Chain
+                        SDV->>ENT: Audita Criação da Janela de Compartilhamento
+                        SDV->>ENT: Busca Metadados e CID do Paciente
+                        DS->>IPFS: Recupera Arquivo Criptografado (PK Paciente)
+                        IPFS-->>DS: Retorna Ciphertext
+                        DS-->>SDV: Entrega Ciphertext (PK Paciente)
+                        SDV->>SDV: Executa Re-criptografia Proxy (de PK Paciente para PK Requisitante)
+                        SDV->>REQ: Disponibiliza Acesso à Janela de Compartilhamento
+                        SDV->>ENT: Audita Acesso e Download
+
+                        Note over SDV, ENT: Fase 3: Encerramento do Ciclo
+                        SDV->>SDV: Cronjob / Revocação do Usuário
+                        SDV->>SDV: Invalida Janela de Compartilhamento
+                        SDV-->>ENT: Audita Revogação/Expiração On-Chainubgraph**<br/><br/>• Defina subgraphs dentro do The Graph<br/>para especificar quais transações e<br/>eventos indexar.<br/>• A customização permite focar em conjuntos<br/>de dados específicos relevantes para suas<br/>aplicações descentralizadas (dApps)."]
                     </div>
                 </div>
             </section>
@@ -867,6 +973,58 @@
                 </div>
             </section>
 
+            <section>
+                <h2>Componentes da Arquitetura</h2>
+                <div class="mermaid-container">
+                    <div class="mermaid">
+                        flowchart LR
+                        subgraph Modulos_Core["Módulos Core"]
+                                Steward["Data Steward API<br>(Gestor do IPFS)"]
+                                SharedD["Shared Data Vault<br>(Maneja janela de compartilhamento)"]
+                                Entr["Entruster (Chaincodes + ZKP Verifier)"]
+                        end
+                        subgraph Persistencia["Camada de Persistência e Governança"]
+                                Blockchain[("Hyperledger Fabric")]
+                                IPFS[("Cluster IPFS")]
+                                DB_Aux[("Aurora PostgreSQL")]
+                        end
+                        subgraph INTEROPCHAIN_Platform["Plataforma INTEROPCHAIN"]
+                            direction TB
+                                W["Dispositivos weareble"]
+                                UI["Web / Mobile App<br>(React / Flutter)"]
+                                Gateway["API Gateway / Orchestrator<br>(Nest.js / Go)"]
+                                Modulos_Core
+                                Persistencia
+                        end
+                            W -- "Envia HL7 bruto para armazenamento Off-Chain" --> Steward
+                            UI -- HTTPS/JSON --> Gateway
+                            Gateway -- Solicita criação/atualização de dados de prontuário --> Steward
+                            Gateway -- Solicita visualização de dados de auditoria/logging --> Entr
+                            Gateway -- Solicita acesso a compartilhamento de dados --> SharedD
+                            Gateway -- Solicita invalidação da janela de compartilhamento --> SharedD
+                            Steward -- "Lê/Escreve Off-chain" --> IPFS
+                            Steward -- "Grava endereçamento (CID) Off-Chain" --> DB_Aux
+                            Steward -- "Grava endereçamento (CID) + Metadados On-Chain" --> Entr
+                            Steward -- Solicita criação de auditoria --> Entr
+                            Steward -- Solicita verificação ZKP --> Entr
+                            SharedD -- Solicita arquivos para compartilhamento --> Entr
+                            SharedD -- Cria janela de compartilhamento com validade --> SharedD
+                            SharedD -- Inválida janelas de compartilhamento através de cronjob e solicitação do usuário --> SharedD
+                            SharedD -- Solicita unpinning de dados --> Entr
+                            SharedD -- Solicita criação de auditoria e logging --> Entr
+                            Entr -- Valida ZKP (HL7 FHIR) --> Entr
+                            Entr -- "Resgata arquivos criptografados Off-Chain utilizando metadados" --> Steward
+                            Entr -- "Realiza contratos para armazenamento On-Chain" --> Blockchain
+                            Entr -- Realiza unpinning de arquivos --> Blockchain
+
+                            style Blockchain fill:#fff9c4,stroke:#fbc02d
+                            style Modulos_Core fill:#e1f5fe,stroke:#01579b
+                            style Persistencia fill:#fff9c4,stroke:#fbc02d
+
+                    </div>
+                </div>
+            </section>
+
             <!-- SLIDE 15: Metadados como Chave Propulsora -->
             <section>
                 <h2>Metadados como Chave Propulsora</h2>
@@ -876,22 +1034,16 @@
                             avançadas</strong> utilizando engenharia de dados e machine learning.</p>
                 </div>
                 <div class="spacer"></div>
+                <h4 style="color: var(--green-primary);">Gestão de Heterogeneidade e Volume de Dados</h4>
+                <div class="spacer"></div>
                 <div class="two-column">
                     <div>
-                        <h4 style="color: var(--green-primary);">Gestão de Heterogeneidade</h4>
-                        <ul style="font-size: 0.9em;">
-                            <li>Informação "Pronta para Uso"</li>
-                            <li>Descrições sem análise de dados brutos</li>
-                            <li>Essencial para Big Data</li>
-                        </ul>
+                        <h4 style="color: var(--green-primary);">Informação pronta para uso</h4>
+                        <p> Eles fornecem descrições valiosas sobre o conteúdo de um conjunto de dados sem a necessidade de analisar diretamente os dados brutos, o que é essencial para lidar com grandes volumes (Big Data);</p>
                     </div>
                     <div>
-                        <h4 style="color: var(--green-primary);">Conexão em Data Lakes</h4>
-                        <ul style="font-size: 0.9em;">
-                            <li>Catálogo de registros</li>
-                            <li>Conexões significativas</li>
-                            <li>Relacionamento entre dados</li>
-                        </ul>
+                        <h4 style="color: var(--green-primary);">Conexão e interconexão de dados em Data Lakes</h4>
+                        <p>Em repositórios que armazenam dados brutos sem pré-processamento, os metadados são cruciais para catalogar os registros e estabelecer conexões significativas entre eles</p>
                     </div>
                 </div>
             </section>
@@ -984,9 +1136,15 @@
                 </div>
             </section>
 
+            <section>
+                <h1>
+                    Metadados aplicados a diferentes casos de uso
+                </h1>
+            </section>
+
             <!-- SLIDE 19: Casos de Uso - ECG -->
             <section>
-                <h2>Caso de Uso: Eletrocardiograma (ECG)</h2>
+                <h2>Eletrocardiograma (ECG)</h2>
                 <div class="use-cases-grid">
                     <div class="use-case-card">
                         <h4>Administrativos</h4>
@@ -1020,10 +1178,10 @@
 
             <!-- SLIDE 20: Casos de Uso - Medicina do Sono -->
             <section>
-                <h2>Caso de Uso: Medicina do Sono</h2>
+                <h2>Medicina do sono</h2>
                 <div class="use-cases-grid">
                     <div class="use-case-card">
-                        <h4>Perfilização de Biossinais (FHIR)</h4>
+                        <h4>Perfilização de biossinais (FHIR)</h4>
                         <ul>
                             <li>Saturação O2 (SpO2)</li>
                             <li>HRV (variabilidade freq. card.)</li>
@@ -1032,9 +1190,8 @@
                         </ul>
                     </div>
                     <div class="use-case-card">
-                        <h4>Contexto Clínico</h4>
+                        <h4>Contexto clínico</h4>
                         <ul>
-                            <li>Registros estruturados HL7 FHIR</li>
                             <li>Distúrbios do sono</li>
                             <li>Análise neutrosófica</li>
                             <li>Reconhecimento desvios</li>
@@ -1043,43 +1200,10 @@
                 </div>
             </section>
 
-            <!-- SLIDE 21: Casos de Uso - Diabetes -->
-            <section>
-                <h2>Caso de Uso: Índice de Glicemia e Insulina (Diabetes)</h2>
-                <div class="use-cases-grid">
-                    <div class="use-case-card">
-                        <h4>Métricas de Controle</h4>
-                        <ul>
-                            <li>Níveis de glicose</li>
-                            <li>Doses de insulina</li>
-                            <li>Indicadores qualidade registros</li>
-                            <li>Trends temporais</li>
-                        </ul>
-                    </div>
-                    <div class="use-case-card">
-                        <h4>Fluxo de Atendimento</h4>
-                        <ul>
-                            <li>Nível de atenção (primária/secundária/terciária)</li>
-                            <li>Sistema origem</li>
-                            <li>Localização geográfica</li>
-                            <li>Mapeamento institucional</li>
-                        </ul>
-                    </div>
-                    <div class="use-case-card">
-                        <h4>Dados para FHE</h4>
-                        <ul>
-                            <li>Vetores criptografados</li>
-                            <li>Cálculos agregados</li>
-                            <li>Sem descriptografia individual</li>
-                            <li>Análises privadas</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
 
             <!-- SLIDE 22: Casos de Uso - RES/PEC -->
             <section>
-                <h2>Caso de Uso: Registro Eletrônico de Saúde (RES) e Prontuário Eletrônico do Cidadão (PEC)</h2>
+                <h2>Registro Eletrônico de Saúde (RES) e Prontuário Eletrônico do Cidadão (PEC)</h2>
                 <div class="use-cases-grid">
                     <div class="use-case-card">
                         <h4>Estruturais (HL7 FHIR)</h4>
@@ -1100,7 +1224,7 @@
                         </ul>
                     </div>
                     <div class="use-case-card">
-                        <h4>Descoberta (Data Lake)</h4>
+                        <h4>Descoberta</h4>
                         <ul>
                             <li>Descrição arquivo</li>
                             <li>Região corpo (imagens)</li>
@@ -1134,7 +1258,7 @@
 
             <!-- SLIDE 24: Avaliação do Software - Critério 1 -->
             <section>
-                <h2>Avaliação do Software - Parte 1</h2>
+                <h2>Resultados</h2>
                 <div class="evaluation-item">
                     <h4>❶ Problemas de Pesquisa Resolvidos</h4>
                     <p>
@@ -1157,7 +1281,7 @@
 
             <!-- SLIDE 25: Avaliação do Software - Critério 2 -->
             <section>
-                <h2>Avaliação do Software - Parte 2</h2>
+                <h2>Resultados</h2>
                 <div class="evaluation-item">
                     <h4>❷ Solução de Software Desenvolvida</h4>
                     <p>
@@ -1181,7 +1305,7 @@
 
             <!-- SLIDE 26: Avaliação do Software - Critério 3 -->
             <section>
-                <h2>Avaliação do Software - Parte 3</h2>
+                <h2>Resultados</h2>
                 <div class="evaluation-item">
                     <h4>❸ Ferramentas, Linguagens e Bibliotecas</h4>
                     <p>
@@ -1227,23 +1351,19 @@
                 <div class="conclusion-section">
                     <h3>Contribuições Principais</h3>
                     <ul style="font-size: 0.95em;">
-                        <li><strong>Modelo Inovador:</strong> Primeira abordagem integrada de blockchain + metadados
-                            on-chain + armazenamento distribuído para saúde</li>
                         <li><strong>Controle Paciente-Centrado:</strong> Smart Contracts implementam granularidade total
                             sobre quem acessa, quando e para quê</li>
                         <li><strong>Conformidade LGPD:</strong> Auditoria imutável + Direito ao Esquecimento
                             automatizado</li>
                         <li><strong>Interoperabilidade Semântica:</strong> Integração HL7 FHIR com validação on-chain
                         </li>
-                        <li><strong>Escalabilidade Comprovada:</strong> Arquitetura híbrida suporta Big Data de saúde
+                        <li><strong>Escalabilidade:</strong> Arquitetura híbrida suporta Big Data de saúde
                             sem overhead proibitivo</li>
+                        <li><strong>Transformação digital:</strong> Tornando dados de saúde fragmentados em ativos estratégicos compartilháveis, validados
+                        e eticamente governados.</li>
                     </ul>
                 </div>
                 <div class="spacer"></div>
-                <p style="text-align: center; font-size: 1.1em; color: var(--green-primary); font-weight: 600;">
-                    <strong>Transformando dados de saúde fragmentados em ativos estratégicos compartilháveis, validados
-                        e eticamente governados.</strong>
-                </p>
             </section>
 
             <!-- SLIDE 28: Próximos Passos -->
@@ -1251,7 +1371,6 @@
                 <h2>Próximos Passos e Perspectivas</h2>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em;">
                     <div class="objective-item">
-                        <strong>Curto Prazo (3-6 meses)</strong>
                         <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
                             <li>Implementação core dos Smart Contracts</li>
                             <li>Validação FHIR + ZKP</li>
@@ -1259,7 +1378,6 @@
                         </ul>
                     </div>
                     <div class="objective-item">
-                        <strong>Médio Prazo (6-12 meses)</strong>
                         <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
                             <li>Casos de uso piloto (ECG, Diabetes)</li>
                             <li>Validação clínica</li>
@@ -1267,7 +1385,6 @@
                         </ul>
                     </div>
                     <div class="objective-item">
-                        <strong>Longo Prazo (12+ meses)</strong>
                         <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
                             <li>Escalabilidade em múltiplas regiões</li>
                             <li>Análises IA/ML federadas</li>
@@ -1275,7 +1392,6 @@
                         </ul>
                     </div>
                     <div class="objective-item">
-                        <strong>Pesquisa Futura</strong>
                         <ul style="font-size: 0.9em; margin: 1em 0 0 0;">
                             <li>Linguagens de consulta especializadas</li>
                             <li>Otimização de metadados</li>
